@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Edu+NSW+ACT+Cursive:wght@400..700&family=Julee&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Macondo&family=Mukta:wght@200;300;400;500;600;700;800&family=Protest+Revolution&family=Rock+Salt&family=Yellowtail&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <title>Home Food Services</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+
+
+        body {
+            font-family: sans-serif;
+        }
+
+        .nav-bar {
+            width: 100%;
+            height: 70px;
+            padding: 0 50px 0 50px;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            justify-content: space-between;
+            top: 0px;
+            background-color: rgb(65, 23, 23);
+            z-index: 1000;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+
+        .logo img {
+            width: 200px;
+        }
+
+        .nav-bar ul {
+            display: flex;
+            margin-right: 80px;
+            gap: 20px;
+        }
+
+        .nav-bar ul li {
+            font-size: 1.1rem;
+            list-style: none;
+
+        }
+
+        .nav-bar ul li a {
+            display: block;
+            text-decoration: none;
+            padding: 5px 20px;
+            color: white;
+            border-radius: 20px;
+        }
+
+        .nav-bar ul li a:hover {
+            background-color: white;
+            color: black;
+            cursor: pointer;
+        }
+
+        .login {
+            background-color: white;
+            color: black !important;
+            border-radius: 7px;
+            padding: 4px 12px;
+        }
+
+        #home {
+            height: 600px;
+            margin-top: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: left;
+            background: url('img/kitbg2.png') no-repeat center center/cover;
+            padding: 10px 200px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            height: 500px;
+            width: 500px;
+            padding-right: 40px;
+            /* border: 1px solid; */
+            margin-top: 30px;
+        }
+
+        .hero-img {
+            height: 500px;
+            width: 500px;
+            /* border: 1px solid; */
+            margin-top: 30px;
+            position: relative;
+            left: 90px;
+            /* padding-left: 150px; */
+
+        }
+
+        .hero-img img {
+            height: 500px;
+            width: 500px;
+            /* border: 1px solid; */
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #home::before {
+            content: "";
+            width: 100%;
+            height: 100%;
+            background-color: rgb(65, 23, 23);
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: .6;
+            z-index: -1;
+        }
+
+        #home .heading {
+            color: white;
+            font-size: 55px;
+            padding: 10px;
+            padding-top: 100px;
+            font-family: 'bree-serif';
+            z-index: 1;
+        }
+
+        #home p {
+            color: rgb(245, 204, 20);
+            font-size: 1.2rem;
+            padding: 5px;
+            text-align: left;
+            z-index: 1;
+            font-family: 'bree-serif';
+        }
+
+        .btn {
+            font-size: 1.2rem;
+            font-style: initial;
+            padding: 10px 30px;
+            font-family: 'bree-serif';
+            border-radius: 30px;
+            margin-top: 20px;
+            background-color: burlywood;
+            border: 2px solid white;
+            cursor: pointer;
+            z-index: 1;
+        }
+
+        .hpri {
+            font-size: 3.5rem;
+            font-family: 'bree-serif';
+            margin-top: 60px;
+        }
+
+        .hsec {
+            font-size: 2rem;
+            font-family: 'bree-serif';
+        }
+
+        .service-container {
+            align-content: center;
+            text-align: center;
+        }
+
+        #detail {
+            display: flex;
+            margin: 35px;
+            animation: view ease-out;
+            animation-timeline: view();
+            animation-range: entry 0%;
+        }
+
+        @keyframes view {
+            from {
+                opacity: 0;
+                scale: 0.5;
+                transform: translateX(-100px);
+                clip-path: inset(100% 100% 0 0);
+            }
+
+            to {
+                opacity: 1;
+                scale: 1;
+                transform: translateX(0px);
+                clip-path: inset(0 0 0 0);
+            }
+        }
+
+        #detail .box {
+            border: 2px solid olive;
+            display: block;
+            text-align: center;
+            background-color: beige;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 25px;
+        }
+
+        #detail .box:hover {
+            scale: 1.1;
+        }
+
+        #detail .box img {
+            height: 150px;
+            margin: auto;
+            display: block;
+        }
+
+        .about {
+            display: flex;
+            height: fit-content;
+            width: 100%;
+            /* border: 1px solid; */
+        }
+
+        .about-us {
+            height: fit-content;
+            width: 100%;
+            background-color: rgb(49, 36, 31);
+            display: flex;
+        }
+
+        .food-img {
+            height: 500px;
+            width: 100%;
+            /* border: 1px solid; */
+            margin: 80px;
+        }
+
+        .food-img img {
+            height: 500px;
+            width: 80%;
+            padding-left: 50px;
+        }
+
+        .about-text {
+            height: 500px;
+            width: 100%;
+            gap: 30px;
+            /* border: 1px solid; */
+            text-align: left;
+        }
+
+        .about-text h2 {
+            margin-top: 40px;
+            font-size: 50px;
+            text-align: left;
+            font-family: "Protest Revolution", sans-serif;
+            color: white;
+        }
+
+        .about-text h1 {
+            margin-top: 150px;
+            font-size: 30px;
+            text-align: left;
+            font-family: "Caveat";
+            color: rgb(238, 212, 62);
+
+        }
+
+        .a a {
+            font-size: 1.2rem;
+            font-family: 'bree-serif';
+            border-radius: 30px;
+            color: black;
+            background-color: burlywood;
+            border: 2px solid white;
+            position: relative;
+            top: 20px;
+            padding: 5px 25px;
+            text-decoration: none;
+        }
+
+        .a a:hover {
+            background-color: burlywood;
+        }
+
+        .about-text p {
+            margin-top: 15px;
+            font-size: 20px;
+            text-align: left;
+            color: white;
+            font-family: "Julee", cursive;
+        }
+
+
+        #menu-container {
+            /* border: 1px solid; */
+            background: url('img/kitbg2.png') no-repeat center center/cover;
+            position: relative;
+            align-items: center;
+            padding-top: 60px;
+            z-index: 1;
+
+        }
+
+        #menu-container::before {
+            content: "";
+            width: 100%;
+            height: 100%;
+            background-color: rgb(20, 13, 13);
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: .8;
+            z-index: -1;
+        }
+
+        .menu-container h1 {
+            height: fit-content;
+            width: fit-content;
+            /* border: 1px solid; */
+            color: rgb(243, 243, 93);
+            margin: auto;
+            font-size: 40px;
+            font-family: "Merienda", cursive;
+        }
+
+        .menu-bar {
+            margin: 45px auto 20px;
+            height: fit-content;
+            width: fit-content;
+            color: white;
+
+        }
+
+        .menu-bar ul {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin: 0 20px;
+
+        }
+
+        .menu-bar ul li {
+
+            font-size: 18px;
+            list-style: none;
+
+        }
+
+        .menu-bar ul li input {
+            padding: 7px 25px;
+            cursor: pointer;
+            border: none;
+            border-radius: 25px;
+            font-size: 20px;
+            background-color: transparent;
+            color: rgb(232, 235, 50);
+        }
+
+        .menu-bar ul li input:hover {
+            background-color: rgb(232, 235, 50);
+            color: black;
+            cursor: pointer;
+        }
+
+        .menu {
+            border: 2px solid olive;
+            display: inline-block;
+            text-align: center;
+            background-color: beige;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 25px;
+            position: relative;
+            justify-content: space-between;
+        }
+
+        #burger {
+            display: none;
+        }
+
+        #pizza {
+            display: none;
+        }
+
+        #sandwich {
+            display: none;
+        }
+
+        #desert {
+            display: none;
+        }
+
+        #fries {
+            display: none;
+        }
+
+        #contact-us {
+            display: flex;
+            padding-left: 80px;
+            padding-top: 100px;
+            /* border: 10px solid; */
+        }
+
+        .table {
+            /* border: 1px solid; */
+            text-align: left;
+
+        }
+
+        .table tr {
+            height: 80px;
+        }
+
+        .table tr td input {
+            height: 50px;
+            width: 600px;
+            border-radius: 5px;
+        }
+
+        .table tr td input:hover {
+            scale: 1.05;
+            background-color: rgb(159, 241, 252);
+        }
+
+        ::placeholder {
+            padding-left: 20px;
+            font-size: 15px;
+        }
+
+        [type="button"] {
+            background-color: #ffbe33;
+            border: none;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .map {
+            display: block;
+            margin: 95px 50px 0px 40px;
+            align-items: center;
+            text-align: left;
+            /* border: 1px solid; */
+        }
+
+        #login {
+            display: none;
+            /* padding: 30px; */
+            margin: 90px 0px 0px 80px;
+            /* display: none; */
+        }
+
+        #rest-img {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            height: 460px;
+            width: 600px;
+            /* border: 1px solid; */
+            text-align: center;
+            margin-top: 20px;
+            margin-left: 40px;
+
+        }
+
+        #rest-img img {
+            display: flex;
+            /* height: 300px; */
+            width: 43%;
+            height: 55%;
+            animation: view ease-out;
+            animation-timeline: view();
+            animation-range: entry 0%;
+        }
+
+        #rest-img img:hover {
+            scale: 1.2;
+        }
+
+        @keyframes view {
+            from {
+                opacity: 0;
+                scale: 0.5;
+                transform: translateX(-100px);
+                /* clip-path: inset(100% 100% 0 0); */
+            }
+
+            to {
+                opacity: 1;
+                scale: 1;
+                transform: translateX(0px);
+                /* clip-path: inset(0 0 0 0); */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav-bar">
+        <div class="logo">
+            <img src="/img/logo1.png" alt="CLOUD KITCHEN">
+        </div>
+
+        <ul>
+            <li class="item"><a href="#">Home</a></li>
+            <li class="item"><a href="#about-container">About Us</a></li>
+            <li class="item"><a href="#service-container">Services</a></li>
+            <li class="item"><a href="#menu-container">Menu</a></li>
+            <li class="item"><a href="#contact-us" onclick="disp('contact')">Contact Us</a></li>
+            <li><a class="login" href="#login" onclick="disp('login')">Login</a></li>
+        </ul>
+    </nav>
+
+
+    <section id="home">
+        <div class="hero">
+            <h1 class="heading">Welcome to <span style="color: rgb(153, 212, 16);"> my cloud kitchen</span></h1>
+            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Inventore dolores veniam officia eos numquam
+                accusamus, mollitia earum cumque perspiciatis vitae.</p>
+            <button class="btn">Order Now</button>
+        </div>
+        <div class="hero-img">
+            <img src="/img/hero.png" alt="" srcset="">
+        </div>
+    </section>
+
+
+ 
+    <section class="about" id="about-container">
+        <div class="about-us">
+            <div class="food-img">
+                <img src="/img/about-img.png" alt="FOOD">
+            </div>
+            <div class="about-text">
+                <h1>About Us :----</h1>
+                <h2>We are cloudkitchen</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad perspiciatis sapiente excepturi. Illo cum
+                    blanditiis tempora vitae saepe, ratione officia id. Eius perspiciatis enim accusantium aspernatur
+                    odit! Consequatur, debitis saepe.
+                </p>
+                <div class="a">
+                    <a href="#">Read More</a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="service-container" id="service-container">
+        <h1 class="hpri center ">Our Services</h1>
+        <div id="detail">
+            <div class="box">
+                <img src="/img/pizza.png" alt="FOOD">
+                <h2 class="hsec center "> Food Catering</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                    exercitationem
+                    suscipit laboriosam corporis repudiandae, fugit hic ullam quibusdam debitis, sed in, architecto
+                    voluptatem iste placeat.
+                    Sed at corrupti veritatis obcaecati delectus atque fuga sunt a, voluptates aspernatur!</p>
+            </div>
+            <div class="box">
+                <img src="/img/food1.png" alt="FOOD">
+                <h2 class="hsec center "> Bulk Ordering</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                    exercitationem
+                    suscipit laboriosam corporis repudiandae, fugit hic ullam quibusdam debitis, sed in, architecto
+                    voluptatem iste placeat.
+                    Sed at corrupti veritatis obcaecati delectus atque fuga sunt a, voluptates aspernatur!</p>
+            </div>
+            <div class="box">
+                <img src="/img/delivery.png" alt="FOOD">
+                <h2 class="hsec center "> Food Ordering</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                    exercitationem
+                    suscipit laboriosam corporis repudiandae, fugit hic ullam quibusdam debitis, sed in, architecto
+                    voluptatem iste placeat.
+                    Sed at corrupti veritatis obcaecati delectus atque fuga sunt a, voluptates aspernatur!</p>
+            </div>
+        </div>
+        <div id="detail">
+            <div class="box">
+                <img src="/img/chef.png" alt="FOOD">
+                <h2 class="hsec center "> Master Chefs</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                    exercitationem
+                    suscipit laboriosam corporis repudiandae, fugit hic ullam quibusdam debitis, sed in, architecto
+                    voluptatem iste placeat.
+                    Sed at corrupti veritatis obcaecati delectus atque fuga sunt a, voluptates aspernatur!</p>
+            </div>
+            <div class="box">
+                <img src="/img/24.png" alt="FOOD">
+                <h2 class="hsec center "> 24/7 Service</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                    exercitationem
+                    suscipit laboriosam corporis repudiandae, fugit hic ullam quibusdam debitis, sed in, architecto
+                    voluptatem iste placeat.
+                    Sed at corrupti veritatis obcaecati delectus atque fuga sunt a, voluptates aspernatur!</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="menu-container" id="menu-container">
+
+        <h1 class="hpri center ">--Menu--</h1>
+
+
+        <div class="menu-bar">
+            <ul>
+                <li class="item"><input type="button" value="All" onclick="show('all')"></li>
+                <li class="item"><input type="button" value="Burger" onclick="show('burger')"></li>
+                <li class="item"><input type="button" value="Pizza" onclick="show('pizza')"></li>
+                <li class="item"><input type="button" value="Sandwich" onclick="show('sandwich')"></li>
+                <li class="item"><input type="button" value="Desert" onclick="show('desert')"></li>
+                <li class="item"><input type="button" value="Fries" onclick="show('fries')"></li>
+            </ul>
+        </div>
+        <section id="all-list">
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/pizza10.png" alt="FOOD">
+                    <h2 class="hsec center ">Delicious Pizza</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/coffee.png" alt="FOOD">
+                    <h2 class="hsec center ">Hot Coffee</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/cupcake.png" alt="FOOD">
+                    <h2 class="hsec center "> Cup Cake</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/cupice.png" alt="FOOD">
+                    <h2 class="hsec center ">Delicious Icecream</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/shakes.png" alt="FOOD">
+                    <h2 class="hsec center "> Shake</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/sandwich1.png" alt="FOOD">
+                    <h2 class="hsec center "> Veg Sandwich</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/pizza.png" alt="FOOD">
+                    <h2 class="hsec center ">Volcano Pizza</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/sandwich3.png" alt="FOOD">
+                    <h2 class="hsec center "> Cheese Sandwich</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/icecream.png" alt="FOOD">
+                    <h2 class="hsec center ">Chocolate Icecream</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/burger3.png" alt="FOOD">
+                    <h2 class="hsec center ">Delicious Burger</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/sandwich6.png" alt="FOOD">
+                    <h2 class="hsec center ">Chicken Sandwich</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/burger2.png" alt="FOOD">
+                    <h2 class="hsec center ">Cheese Burger</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="burger" id="burger">
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/burger7.png" alt="FOOD">
+                    <h2 class="hsec center ">Veg Burger</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/burger4.png" alt="FOOD">
+                    <h2 class="hsec center ">Cheese Burger</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/burger3.png" alt="FOOD">
+                    <h2 class="hsec center ">Chicken Burger</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/burger5.png" alt="FOOD">
+                    <h2 class="hsec center ">Loaded Burger</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/burger6.png" alt="FOOD">
+                    <h2 class="hsec center ">Wings Burger</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/burger1.png" alt="FOOD">
+                    <h2 class="hsec center ">Spicy Burger</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pizza" id="pizza">
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/pizza10.png" alt="FOOD">
+                    <h2 class="hsec center ">Volcano Pizza</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/pizza12.png" alt="FOOD">
+                    <h2 class="hsec center ">Capsicum Pizza</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/pizza5.png" alt="FOOD">
+                    <h2 class="hsec center "> Veg Pizza</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/pizza8.png" alt="FOOD">
+                    <h2 class="hsec center ">Spicy Mizza</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/pizza9.png" alt="FOOD">
+                    <h2 class="hsec center ">Farmhouse Pizza</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/pizza11.png" alt="FOOD">
+                    <h2 class="hsec center ">Paradise Pizza</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="sandwich" id="sandwich">
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/sandwich3.png" alt="FOOD">
+                    <h2 class="hsec center ">Delicious Sandwich</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/sandwich5.png" alt="FOOD">
+                    <h2 class="hsec center ">Cheese Sandwich </h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/sandwich1.png" alt="FOOD">
+                    <h2 class="hsec center "> Veg Sandwich</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/sandwich6.png" alt="FOOD">
+                    <h2 class="hsec center ">Healthy Sandwich</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/sandwich7.png" alt="FOOD">
+                    <h2 class="hsec center ">Chicken Sandwich</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/sandwich8.png" alt="FOOD">
+                    <h2 class="hsec center ">Spicy Sandwich</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section class="desert" id="desert">
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/icecream.png" alt="FOOD">
+                    <h2 class="hsec center ">Delicious Icecream</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/cupcake.png" alt="FOOD">
+                    <h2 class="hsec center "> Shake</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/cupice.png" alt="FOOD">
+                    <h2 class="hsec center ">Cherry cup Cake</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/icecream.png" alt="FOOD">
+                    <h2 class="hsec center ">Chocolate Icecream</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/cupcake.png" alt="FOOD">
+                    <h2 class="hsec center ">Cold Coffee</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/cupice.png" alt="FOOD">
+                    <h2 class="hsec center ">Vanila Icecream</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="fries" id="fries">
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/fries1.png" alt="FOOD">
+                    <h2 class="hsec center ">Spicy Fries</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/fries2.png" alt="FOOD">
+                    <h2 class="hsec center ">Peri Peri Fries</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/fries4.png" alt="FOOD">
+                    <h2 class="hsec center ">Cheese Fries</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+            <div id="detail">
+                <div class="box">
+                    <img src="/img/fries5.png" alt="FOOD">
+                    <h2 class="hsec center ">Tamato spicy Fries</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/fries6.png" alt="FOOD">
+                    <h2 class="hsec center ">Cheese Loaded Fries</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+                <div class="box">
+                    <img src="/img/fries3.png" alt="FOOD">
+                    <h2 class="hsec center ">Spicy Loaded Fries</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores quaerat voluptatibus commodi
+                        exercitationem
+                    </p>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+    <section id="contact-us">
+        <div class="table">
+            <table>
+                <tr>
+                    <th><span style="font-size: 30px;font-family:Edu NSW ACT Cursive; ">Welcome to Restoran</span></th>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="text" placeholder="Name">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="text" placeholder="Phone No.">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="text" placeholder="abcd@gamail.com">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="email" placeholder="How many persons?">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="date" style="font-size:20px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="button" value="Book Now" style="width: 190px;height: 45px;border-radius: 25px; ">
+                    </td>
+                </tr>
+
+            </table>
+        </div>
+        <div class="map">
+            <div id="location">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d22004.721952295677!2d85.10203832567444!3d25.622154104967414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed58ee6d975d47%3A0xbc5045cc2b8ae11c!2sRays%20Edutech%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin!4v1752003447206!5m2!1sen!2sin"
+                    width="600px" height="400" style="border-radius: 10px;border:none;" allowfullscreen=""
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        </div>
+    </section>
+
+
+    <section id="login">
+        <div class="table">
+            <table>
+                <tr>
+                    <th><span style="font-size: 30px;font-family:Edu NSW ACT Cursive; ">Welcome to Restoran</span></th>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="text" placeholder="First Name">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="text" placeholder="Last Name">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="text" placeholder="abcd@gamail.com">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="email" placeholder="Phone No.">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="text" placeholder="Enter your Message">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="button" value="Login" style="width: 190px;height: 45px;border-radius: 25px; ">
+                    </td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div id="rest-img">
+            <img src="/img/rest.png" alt="rest" srcset="">
+            <img src="/img/rest1.jpg" alt="rest" srcset="" style="width:37% ;height: 37%;margin-top:83px; ">
+            <img src="/img/rest1.jpg" alt="rest" srcset="" style="width:37% ;height: 37%; margin-left:35px;">
+            <img src="/img/rest.png" alt="rest" srcset="">
+        </div>
+    </section>
+
+    <section id="footer">
+
+    </section>
+
+    <script>
+        function show(a) {
+            const allsec = document.getElementById('all-list');
+            const burgersec = document.getElementById('burger');
+            const pizzasec = document.getElementById('pizza');
+            const sandwichssec = document.getElementById('sandwich');
+            const desertsec = document.getElementById('desert');
+            const friessec = document.getElementById('fries');
+
+            if (a === 'all') {
+                allsec.style.display = ''
+                burgersec.style.display = 'none'
+                pizzasec.style.display = 'none'
+                sandwichssec.style.display = 'none'
+                desertsec.style.display = 'none'
+                friessec.style.display = 'none'
+
+            } else if (a == 'burger') {
+                allsec.style.display = 'none'
+                burgersec.style.display = 'block'
+                pizzasec.style.display = 'none'
+                sandwichssec.style.display = 'none'
+                desertsec.style.display = 'none'
+                friessec.style.display = 'none'
+            }
+            else if (a == 'pizza') {
+                allsec.style.display = 'none'
+                burgersec.style.display = 'none'
+                pizzasec.style.display = 'block'
+                sandwichssec.style.display = 'none'
+                desertsec.style.display = 'none'
+                friessec.style.display = 'none'
+            }
+            else if (a == 'sandwich') {
+                allsec.style.display = 'none'
+                burgersec.style.display = 'none'
+                pizzasec.style.display = 'none'
+                sandwichssec.style.display = 'block'
+                desertsec.style.display = 'none'
+                friessec.style.display = 'none'
+            }
+            else if (a == 'desert') {
+                allsec.style.display = 'none'
+                burgersec.style.display = 'none'
+                pizzasec.style.display = 'none'
+                sandwichssec.style.display = 'none'
+                desertsec.style.display = 'block'
+                friessec.style.display = 'none'
+            }
+            else {
+                allsec.style.display = 'none'
+                burgersec.style.display = 'none'
+                pizzasec.style.display = 'none'
+                sandwichssec.style.display = 'none'
+                desertsec.style.display = 'none'
+                friessec.style.display = 'block'
+            }
+        }
+
+        function disp(b) {
+            const login = document.getElementById('login')
+            const contact = document.getElementById('contact-us')
+            if (b == 'login') {
+                login.style.display = 'flex'
+                contact.style.display = 'none'
+            }
+
+            else {
+                login.style.display = 'none'
+                contact.style.display = 'flex'
+            }
+        }
+
+    </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+</body>
+
+</html>
